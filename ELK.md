@@ -42,14 +42,14 @@ sudo apt install nginx
 ````
 Next, we will create an Nginx server block file.
 ````
-sudo nano /etc/nginx/sites-available/elk.fmsi.safee.xyz
-sudo ln -s /etc/nginx/sites-available/elk.fmsi.safee.xyz /etc/nginx/sites-enabled/elk.fmsi.safee.xyz
+sudo nano /etc/nginx/sites-available/elk.test.test
+sudo ln -s /etc/nginx/sites-available/elk.test.test /etc/nginx/sites-enabled/elk.test.test
 ````
-the `/etc/nginx/sites-available/elk.fmsi.safee.xyz` file content.
+the `/etc/nginx/sites-available/elk.test.test` file content.
 ````
 server {
     listen 80;
-    server_name elk.fmsi.safee.xyz;
+    server_name elk.test.test;
 
     location / {
         proxy_pass http://localhost:5601;
@@ -75,11 +75,11 @@ The Certbot packages on your system come with a cron job or systemd timer that w
 ````
 sudo certbot renew --dry-run
 ````
-the `/etc/nginx/sites-available/elk.fmsi.safee.xyz` file content should look like this.
+the `/etc/nginx/sites-available/elk.test.test` file content should look like this.
 
 ````
 server {
-    server_name elk.fmsi.safee.xyz;
+    server_name elk.test.test;
 
     location / {
         proxy_pass http://localhost:5601;
@@ -91,21 +91,21 @@ server {
     }
 
     listen 443 ssl; # managed by Certbot
-    ssl_certificate /etc/letsencrypt/live/elk.fmsi.safee.xyz/fullchain.pem; # managed by Certbot
-    ssl_certificate_key /etc/letsencrypt/live/elk.fmsi.safee.xyz/privkey.pem; # managed by Certbot
+    ssl_certificate /etc/letsencrypt/live/elk.test.test/fullchain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/elk.test.test/privkey.pem; # managed by Certbot
     include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
     ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
 
 }
 
 server {
-    if ($host = elk.fmsi.safee.xyz) {
+    if ($host = elk.test.test) {
         return 301 https://$host$request_uri;
     } # managed by Certbot
 
 
     listen 80;
-    server_name elk.fmsi.safee.xyz;
+    server_name elk.test.test;
     return 404; # managed by Certbot
 }
 ````
@@ -201,7 +201,7 @@ After that, enable and start Kibana service.
 sudo systemctl enable kibana
 sudo systemctl start kibana
 ````
-**N.B.** we already prepared Nginx as a reverse proxy, so you can check the Kibana site be requesting the URL  [https://elk.fmsi.safee.xyz/status](https://elk.fmsi.safee.xyz/status), or you can check elasticsearch and kiaban services from command line.
+**N.B.** we already prepared Nginx as a reverse proxy, so you can check the Kibana site be requesting the URL  [https://elk.test.test/status](https://elk.test.test/status), or you can check elasticsearch and kiaban services from command line.
 ````
 curl -X GET "localhost:9200"
 wget  localhost:5601

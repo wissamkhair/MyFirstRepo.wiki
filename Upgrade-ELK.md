@@ -88,7 +88,7 @@ kibana ->stack amanagemnet-> index management
 sudo index setup
 ````
 befor that make sure that the output is elasticsearch
-* if you faced this error
+* if you have this error
 ````
 index"=>"metricbeat-7.12.0-2021.04.10", "_type"=>"_doc", "_id"=>"JRrxu3gBn0-tORWIkzf-", "status"=>400,>"error"=>{"type"=>"illegal_argument_exception", "reason"=>"Limit of total fields [1000] has been exceeded"}}}}
 ````

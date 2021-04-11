@@ -1,5 +1,7 @@
 ## Upgrading ELK to 7.12.0
 * Preparing the repository
+
+
   import the Elasticsearch PGP Key
 ````
     wget -qO - https://artifacts.elastic.co/GPG-KEY-elasticsearch | sudo apt-key add 

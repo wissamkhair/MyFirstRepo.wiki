@@ -1,4 +1,28 @@
 ## Upgrading ELK to 7.12.0
+
+* Disable shard allocation.
+
+````
+PUT _cluster/settings
+{
+  "persistent": {
+    "cluster.routing.allocation.enable": "primaries"
+  }
+}
+````
+* Stop non-essential indexing and perform a synced flush. (Optional)
+````
+POST _flush/synced
+````
+* Stop all services
+````
+sudo systemctl stop elasticsearch
+sudo systemctl stop kibana
+sudo systemctl stop logstash
+sudo systemctl stop metricbeat
+sudo systemctl stop filebeat
+sudo systemctl stop heartbeat
+````
 * Preparing the repository
 
 
@@ -15,5 +39,56 @@
   check the upgradeable packages:
 ````
     sudo apt list --upgradeable
+
+````
+* upgrade all services
+````
+sudp apt upgrade
+keep the current version of configuration file when asked
+````
+* Upgrade any plugins
+if you have elasticsearch plugins you must upgrade them
+- check for plugins:
+````
+sudo /usr/share/elasticsearch/bin/elasticsearch-pluhgin list
+````
+upgrade them
+````
+sudo bin/elasticsearch-plugin remove [pluginname]
+sudo bin/elasticsearch-plugin install [pluginname]
+
+````
+* reboot
+````
+sudo reboot
+````
+* Reenable shard allocation
+````
+PUT _cluster/settings
+{
+  "persistent": {
+    "cluster.routing.allocation.enable": null
+  }
+}
+````
+* Wait for the node to recover
+````
+GET _cat/health?v=true
+````
+* make sure that all service running with no error
+````
+sudo systemctl status [servicename]
+````
+* open kibana and make sure that you have index with upgraded version
+````
+kibana ->stack amanagemnet-> index management
+````
+* if one of index not found you have to re setup it
+````
+sudo index setup
+````
+befor that make sure that the output is elasticsearch
+* if you faced this error
+````
 
 ````

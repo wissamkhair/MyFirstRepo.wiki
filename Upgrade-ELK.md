@@ -101,9 +101,7 @@ PUT metricbeat-7.12.0-2021.04.10/_settings
 
 ````
 * if you have this error
-````
 ![error](https://user-images.githubusercontent.com/81975354/114301214-8b89c580-9acc-11eb-8151-c4de53acce17.png)
-````
 solving
 ````
 PUT metricbeat-7.12.0-2021.04.10/_mapping

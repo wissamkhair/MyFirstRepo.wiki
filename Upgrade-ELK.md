@@ -48,7 +48,7 @@ keep the current version of configuration file when asked
 ````
 * Upgrade any plugins
 if you have elasticsearch plugins you must upgrade them
-- check for plugins:
+ check for plugins:
 ````
 sudo /usr/share/elasticsearch/bin/elasticsearch-pluhgin list
 ````

@@ -102,7 +102,7 @@ PUT metricbeat-7.12.0-2021.04.10/_settings
 ````
 * if you have this error
 ````
-
+![error](file:///D:/Ugarit/Tasks/error.png)
 ````
 solving
 ````

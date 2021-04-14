@@ -38,12 +38,14 @@ sudo systemctl stop heartbeat
 ````
   check the upgradeable packages:
 ````
+
+    sudo apt-get update
     sudo apt list --upgradeable
 
 ````
 * upgrade all services
 ````
-sudp apt upgrade
+sudp apt --only-upgrade install <serviceName>
 keep the current version of configuration file when asked
 ````
 * Upgrade any plugins

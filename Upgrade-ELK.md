@@ -42,11 +42,12 @@ sudo systemctl stop heartbeat
     sudo apt-get update
     sudo apt list --upgradeable
 ````
+
+````
 check the version of jdk used by elastic
 /usr/share/elasticsearch/jdk/bin/java -version
 Note:
-keep the jvm.options file that come with package
-````
+keep the jvm.options file that comes with package
 ````
 * upgrade all services
 ````
@@ -64,10 +65,6 @@ upgrade them
 sudo bin/elasticsearch-plugin remove [pluginname]
 sudo bin/elasticsearch-plugin install [pluginname]
 
-````
-* reboot
-````
-sudo reboot
 ````
 * Reenable shard allocation
 ````
